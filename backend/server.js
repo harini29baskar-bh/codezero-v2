@@ -1,19 +1,25 @@
-const express=require('express');
-const dotenv=require('dotenv');
-const cors=require('cors');
-const morgan=require('morgan');
+const express = require('express');
+const dotenv = require('dotenv');
+const cors = require('cors');
+const morgan = require('morgan');
+
 dotenv.config();
-const connectDB=require('./config/db');
-const users=require('./routes/users');
-const progress=require('./routes/progress');
-const errorHandler=require('./middleware/errorHandler');
-connectDB();
-const app=express();
+
+const app = express();
+
 app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
-app.use('/api/users',users);
-app.use('/api/progress',progress);
-app.use(errorHandler);
-app.get('/',(_,res)=>res.json({message:'CodeZero Backend Running'}));
-app.listen(process.env.PORT||5001);
+
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'CodeZero Backend Running 🚀'
+  });
+});
+
+const PORT = process.env.PORT || 5001;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
