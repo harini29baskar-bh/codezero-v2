@@ -1,0 +1,1 @@
+const mongoose=require('mongoose');module.exports=mongoose.model('User',new mongoose.Schema({name:String,email:{type:String,unique:true},password:String,xp:{type:Number,default:0},level:{type:Number,default:1},streak:{type:Number,default:0},solvedProblems:{type:Number,default:0},totalProblems:{type:Number,default:200}},{timestamps:true}));

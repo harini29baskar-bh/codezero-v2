@@ -1,0 +1,1 @@
+const r=require('express').Router();const c=require('../controllers/userController');r.post('/register',c.registerUser);r.post('/login',c.loginUser);r.get('/',c.getUsers);r.get('/:id',c.getUser);module.exports=r;
